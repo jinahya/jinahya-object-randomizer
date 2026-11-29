@@ -83,6 +83,7 @@
     <!-- adds the generation-specific test source root of the active jakarta-ee-NN profile -->
     <!-- https://central.sonatype.com/artifact/org.codehaus.mojo/build-helper-maven-plugin/versions -->
     <version.build-helper-maven-plugin>3.8.0</version.build-helper-maven-plugin>
+    <version.versions-maven-plugin>2.25.3</version.versions-maven-plugin>
 
     <version.ch.qos.logback>1.6.8</version.ch.qos.logback>
     <version.org.assertj>4.0.0-M1</version.org.assertj>
@@ -365,6 +366,16 @@
             </configuration>
           </execution>
         </executions>
+      </plugin>
+      <!-- invoked from the command line alone, e.g. versions:display-dependency-updates; it reports on the dependencies
+           managed here, and not on those which an imported BOM, such as a Jakarta EE one, manages for itself -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>versions-maven-plugin</artifactId>
+        <version>${version.versions-maven-plugin}</version>
+        <configuration>
+          <processDependencyManagementTransitive>false</processDependencyManagementTransitive>
+        </configuration>
       </plugin>
     </plugins>
   </build>
